@@ -45,8 +45,8 @@ if (club && !still) {
     for (let k = 1; k <= n; k++) { const b = document.createElement("b"); b.textContent = (+d - k + 20) % 10; b.style.setProperty("--k", k); el.append(b); }
     return el;
   }));
-  const perks = club.querySelector(".club-perks");
-  [...perks.children].forEach((li, i) => li.style.setProperty("--d", i * 70 + "ms"));
+  const soon = club.querySelector(".club-soon");
+  [...soon.children].forEach((li, i) => li.style.setProperty("--d", i * 70 + "ms"));
   club.classList.add("live");
-  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { perks.classList.add("in"); o.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(perks);
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { soon.classList.add("in"); o.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(soon);
 }
