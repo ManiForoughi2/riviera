@@ -54,7 +54,7 @@ function trace(route) {
 // milliseconds
 const T = { pen: [90, 1330], dots: [1200, 1290, 1380], flood: [1680, 2320] };
 
-export function play({ onOpen, onDone }) {
+export function play({ onOpen, onEdge, onDone }) {
   const canvas = document.createElement("canvas");
   canvas.className = "intro-ink"; canvas.setAttribute("aria-hidden", "true");
   const ctx = canvas.getContext("2d");
@@ -63,10 +63,14 @@ export function play({ onOpen, onDone }) {
   const { asu, fiji } = WORDS;
   for (const w of [asu, fiji]) Object.assign(w, trace(w.route));
   const total = asu.len + fiji.len;
+  // newer iPhone Safari lets the page show through the bar at the bottom, and a fixed layer stops above it.
+  // so on touch screens the ink sits on the page itself and runs on below the screen
+  const under = matchMedia("(pointer: coarse)").matches ? 260 : 0;
   let W, H, dpr, dots, box, ink, stems;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.width = W * dpr; canvas.height = (H + under) * dpr;
+    canvas.style.height = H + under + "px";
     // side by side on a wide screen, one over the other on a tall one
     const tall = H > W;
     asu.at = [0, 0]; fiji.at = tall ? [62, 520] : [742, 0];
@@ -102,11 +106,11 @@ export function play({ onOpen, onDone }) {
   const flood = (k, extra, color) => {
     const m = place(1 + 1.6 * surge(k) * k);
     ctx.fillStyle = ctx.strokeStyle = color; ctx.lineJoin = ctx.lineCap = "round";
-    ctx.lineWidth = Math.max(0.01, (Math.hypot(W, H) * 0.95 * Math.pow(k, 1.9) + extra) / m);
+    ctx.lineWidth = Math.max(0.01, (Math.hypot(W, H + under) * 0.95 * Math.pow(k, 1.9) + extra) / m);
     ctx.fill(ink); ctx.stroke(ink);
   };
 
-  let t0 = 0, skip = 0, opened = false, over = false;
+  let t0 = 0, skip = 0, opened = false, edge = false, over = false;
   const hurry = () => { if (!skip && !opened) skip = 1; };
   const kinds = ["pointerdown", "keydown", "wheel", "touchmove"];
   kinds.forEach((n) => addEventListener(n, hurry, { passive: true }));
@@ -123,6 +127,7 @@ export function play({ onOpen, onDone }) {
     // a tap, a key or a scroll goes straight to the page
     if (skip === 1) { t0 = now - T.flood[0]; t = T.flood[0]; skip = 2; }
     const k = part(t, ...T.flood);
+    canvas.style.transform = `translateY(${scrollY}px)`;
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = PURPLE; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.globalAlpha = 0.2; ctx.fillStyle = dots; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1;
@@ -135,6 +140,8 @@ export function play({ onOpen, onDone }) {
       });
     } else {
       if (!opened) { opened = true; onOpen(); }
+      // the ink has reached the top: the strip behind the clock goes back to white with it
+      if (!edge && k > (H > W ? 0.3 : 0.4)) { edge = true; onEdge(); }
       // two rings of lighter ink run ahead of the opening, then the page shows where the ink has been
       flood(k, 190 * k, VIOLET); flood(k, 90 * k, LILAC);
       ctx.globalCompositeOperation = "destination-out"; flood(k, 0, "#000");

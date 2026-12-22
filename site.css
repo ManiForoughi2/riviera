@@ -267,10 +267,14 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 
 /* the opening (intro.js): white until the pen starts, and the page's own first moves wait for it */
 .intro { overflow: hidden; }
-.intro body::before { content: ""; position: fixed; inset: 0; z-index: 98; background: var(--purple); }
+/* safari colours the strips behind its own bars from the page and the menu bar, so those are purple too
+   until the ink reaches them */
+.intro, .inking, .intro body, .inking body, .intro .bar, .inking .bar { background: var(--purple); }
+.inking main { background: #fff; }
+.intro body::before { content: ""; position: absolute; inset: 0 0 auto; height: calc(100lvh + 260px); z-index: 98; background: var(--purple); }
 .intro.inking body::before { content: none; }
 .intro .name span, .intro .name .line { animation-play-state: paused !important; }
-.intro-ink { position: fixed; inset: 0; z-index: 99; width: 100%; height: 100%; }
+.intro-ink { position: absolute; left: 0; top: 0; z-index: 99; width: 100%; pointer-events: none; }
 
 @media (max-width: 980px) {
   .club-in { grid-template-columns: minmax(0, 1fr); }
