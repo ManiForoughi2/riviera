@@ -40,12 +40,18 @@ if (!calm) {
   document.querySelectorAll("video").forEach((v) => films.observe(v));
 }
 
-// ---------- the logo wall ----------
-// the ink on a company's tile starts where the cursor came in, and drains to where it left
-document.querySelectorAll(".logo").forEach((el) => {
-  const at = (e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--x", e.clientX - r.left + "px"); el.style.setProperty("--y", e.clientY - r.top + "px"); };
-  el.addEventListener("pointerenter", at); el.addEventListener("pointerleave", at);
-});
+// ---------- next page ----------
+// chrome fetches the other pages ahead of time (speculation rules in each head). safari has no such rules, so
+// there a page is fetched when a finger or cursor reaches its link
+if (!HTMLScriptElement.supports?.("speculationrules")) {
+  const had = new Set();
+  const get = (e) => {
+    const a = e.target.closest?.("a[href]");
+    if (!a || a.origin !== location.origin || a.pathname === location.pathname || had.has(a.pathname)) return;
+    had.add(a.pathname); fetch(a.pathname, { priority: "low" }).catch(() => {});
+  };
+  addEventListener("pointerover", get, { passive: true }); addEventListener("touchstart", get, { passive: true });
+}
 
 // ---------- phone menu ----------
 const menu = document.querySelector(".menu"), bar = document.querySelector(".bar");

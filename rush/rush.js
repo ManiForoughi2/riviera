@@ -30,6 +30,51 @@ phone.addEventListener("input", (e) => {
   if (d.length > 10 || d[0] === "1") return;
   phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
 });
+// ---------- the gem ----------
+// a wire diamond turning inside the outline, with a spark running round the edge. it spins up on arrival,
+// takes a kick from every answer, leans with the mouse, and stops when it is off screen or the tab is hidden
+const gem = document.querySelector(".gem"), ctx = gem.getContext("2d");
+let kick = () => {};
+if (ctx) {
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W = 0, H = 0, angle = .5, speed = calm ? 0 : 9, last = 0, seen = true, raf = 0, ink;
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2); W = gem.clientWidth; H = gem.clientHeight; if (!W) return;
+    gem.width = W * d; gem.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    // the lines fade out behind the lettering, like the outline does
+    ink = ctx.createLinearGradient(0, 0, 0, H);
+    for (const [at, a] of [[0, 1], [.3, 1], [.4, 0], [.64, 0], [.72, 1], [1, 1]]) ink.addColorStop(at, `rgba(205, 90, 255, ${a})`);
+    draw(0);
+  };
+  const draw = (t) => {
+    ctx.clearRect(0, 0, W, H); ctx.strokeStyle = ink; ctx.lineJoin = "round";
+    const cx = W / 2, top = H * .012, foot = H * .988, r = W * .476;
+    const p = [0, 1, 2, 3].map((i) => { const a = angle + i * Math.PI / 2, z = Math.sin(a); return [cx + Math.cos(a) * r, H / 2 + z * H * .035, z]; });
+    p.forEach(([x, y, z]) => { ctx.globalAlpha = .3 + .35 * (z + 1) / 2; ctx.lineWidth = 1 + .7 * (z + 1) / 2; ctx.beginPath(); ctx.moveTo(cx, top); ctx.lineTo(x, y); ctx.lineTo(cx, foot); ctx.stroke(); });
+    if (calm) return;
+    // the spark: a short bright run along the outline, once every five seconds
+    const at = (u) => { u = ((u % 1) + 1) % 1 * 4; const c = [[cx, top], [cx + r * 1.02, H / 2], [cx, foot], [cx - r * 1.02, H / 2]], i = Math.floor(u), f = u - i, a = c[i], b = c[(i + 1) % 4]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 2.4; ctx.lineCap = "round";
+    for (let i = 0; i < 14; i++) { const u = t / 5000 - i * .007, a = at(u), b = at(u - .007), fade = Math.min(1, Math.max(0, (Math.abs(a[1] / H - .52) - .13) / .06)); ctx.globalAlpha = (1 - i / 14) * fade; ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...b); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+  };
+  const tick = (t) => {
+    raf = 0; if (!seen || document.hidden || !gem.offsetParent) return;
+    const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+    speed += (.55 - speed) * Math.min(1, dt * 1.9); angle += speed * dt;
+    draw(t); raf = requestAnimationFrame(tick);
+  };
+  const go = () => { if (!calm && !raf) { last = 0; raf = requestAnimationFrame(tick); } };
+  kick = (n) => { speed = Math.min(12, speed + n); };
+  size(); go();
+  new ResizeObserver(size).observe(gem);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) go(); }).observe(gem);
+  document.addEventListener("visibilitychange", go);
+}
+let was = 0;
+const spin = () => { const n = need.filter(([k]) => answered(k)).length; if (n > was) kick(n === need.length ? 11 : 6); was = n; };
+form.addEventListener("input", spin); form.addEventListener("change", spin);
+
 form.addEventListener("input", track); form.addEventListener("change", track);
 track();
 

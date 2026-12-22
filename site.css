@@ -27,7 +27,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* the bar */
-.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: clamp(20px, 2.6vw, 38px); height: var(--bar); padding: 0 var(--g); background: var(--paper); border-bottom: 1px solid var(--line); font: 600 16px/1 var(--ui); view-transition-name: bar; }
+.bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: clamp(20px, 2.6vw, 38px); height: var(--bar); padding: 0 var(--g); background: var(--paper); border-bottom: 1px solid var(--line); font: 600 16px/1 var(--ui); }
 .home { display: flex; align-items: center; gap: 12px; margin-right: auto; font: 800 30px/1 var(--head); text-decoration: none; }
 .home img { width: auto; height: 50px; }
 .links { display: flex; align-items: center; gap: inherit; }
@@ -59,6 +59,7 @@ button, input, textarea { font: inherit; color: inherit; }
 .top h1 { font: 800 min(var(--t, 24vw), 400px)/.8 var(--head); letter-spacing: -.012em; color: var(--purple); margin-left: -.03em; padding: .04em 0 .12em; overflow: clip; }
 .top h1 span, .name h1 span { display: block; }
 .top p { margin-top: 12px; }
+.top .lead { max-width: none; white-space: nowrap; font-size: min(clamp(20px, 1.7vw, 26px), 5vw); }
 
 /* a title with a picture beside it */
 .top-pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding: 0; }
@@ -131,14 +132,16 @@ button, input, textarea { font: inherit; color: inherit; }
 .logo:nth-child(4n + 1) { border-left: 0; }
 .logo-mark { display: block; max-width: 84%; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
 .logo { position: relative; isolation: isolate; }
-/* ink floods the tile from the point where the cursor came in, and the logo turns white */
-.logo::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--purple); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .55s var(--out); }
+/* the tile turns purple and the logo white. both are opacity fades of layers that are already painted, so it
+   stays smooth however fast the cursor crosses the wall */
+.logo::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--purple); opacity: 0; transition: opacity .28s ease-out; }
 .logo:nth-child(3n + 2)::before { background: var(--maroon); }
-.logo-mark, .logo-text span { transition: background-color .25s, color .25s, transform .55s var(--out); }
+.logo-mark { position: relative; }
+.logo-mark::after { content: ""; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity .28s ease-out; }
+.logo-text span { transition: color .28s ease-out; }
 @media (hover: hover) {
-  .logo:hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
-  .logo:hover .logo-mark { background: #fff; transform: scale(1.1); }
-  .logo:hover.logo-text span { color: #fff; transform: scale(1.1); }
+  .logo:hover::before, .logo:hover .logo-mark::after { opacity: 1; transition-duration: .12s; }
+  .logo:hover.logo-text span { color: #fff; transition-duration: .12s; }
 }
 .logo-text span { font: 700 2.5em/1 var(--head); }
 
@@ -223,14 +226,9 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .intro-ink { position: fixed; inset: 0; z-index: 99; width: 100%; height: 100%; }
 
 /* motion */
-@view-transition { navigation: auto; }
-/* the next page spreads like ink from where the link was pressed (--x --y, set in each page's head) */
-::view-transition-old(root) { animation: none; }
-::view-transition-new(root) { animation: spread 620ms cubic-bezier(.5, 0, .1, 1) both; mix-blend-mode: normal; }
-@keyframes spread { from { clip-path: circle(0 at var(--x, 50%) var(--y, 0px)); } to { clip-path: circle(150vmax at var(--x, 50%) var(--y, 0px)); } }
 @media (prefers-reduced-motion: no-preference) {
   /* names and headings come up from behind their own line, once */
-  .name h1 span, .top h1 span { animation: up .9s var(--out) both; animation-delay: calc(60ms + var(--i, 0) * 60ms); }
+  .name h1 span { animation: up .9s var(--out) both; animation-delay: calc(60ms + var(--i, 0) * 60ms); }
   .name .line { animation: rise .8s var(--out) .4s both; }
   .js .up .m { display: inline-block; overflow: clip; vertical-align: top; padding: .06em .04em .18em; margin: -.06em -.04em -.18em; }
   .js .up .m > span { display: block; transform: translateY(130%); transition: transform .85s var(--out); transition-delay: calc(var(--i) * 65ms); }
