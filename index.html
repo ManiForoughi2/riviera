@@ -20,14 +20,14 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=b3f16d38">
+<link rel="stylesheet" href="site.css?v=a766342e">
 <script type="speculationrules">{"prefetch":[{"urls":["index.html","history.html","internships.html","alumni.html"],"eagerness":"immediate"},{"urls":["rush/"],"eagerness":"moderate"}],"prerender":[{"urls":["history.html","internships.html","alumni.html"],"eagerness":"moderate"}]}</script>
 <script>
 // the opening (intro.js) plays once per visit
 (function(){var d=document.documentElement;
 try{if(sessionStorage.getItem("opened")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("opened","1")}catch(_){return}
 d.classList.add("intro");var off=function(){d.classList.remove("intro","inking")},late=setTimeout(off,2500);
-import("./intro.js?v=b3f16d38").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
+import("./intro.js?v=a766342e").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
 document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
 </script>
 </head>
@@ -68,7 +68,7 @@ document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
   <section class="fall">
     <h2 class="h up">Fall 2026</h2>
     <div class="three">
-      <figure><div class="film"><img src="assets/asu/hoops.webp" alt="The FIJI basketball team under the scoreboard" loading="lazy" decoding="async"></div><figcaption>Basketball</figcaption></figure>
+      <figure><div class="film"><img src="assets/asu/team.webp" alt="The FIJI basketball team on the court" loading="lazy" decoding="async"></div><figcaption>Basketball</figcaption></figure>
       <figure><div class="film"><img src="assets/asu/parents.webp" alt="A brother with his parents at the Parents Weekend tailgate" loading="lazy" decoding="async"></div><figcaption>Parents Weekend</figcaption></figure>
       <figure><div class="film"><img src="assets/asu/pickle.webp" alt="Brothers and Alpha Chi Omega with the pickleball trophy" loading="lazy" decoding="async"></div><figcaption>Pickleball with Alpha Chi Omega</figcaption></figure>
     </div>
@@ -103,6 +103,6 @@ document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
   <a href="https://www.instagram.com/asufiji/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
-<script type="module" src="site.js?v=b3f16d38"></script>
+<script type="module" src="site.js?v=a766342e"></script>
 </body>
 </html>
