@@ -23,18 +23,31 @@ const opener = document.querySelector('a.card[href="#update"]');
 if (section && opener) {
   if (location.hash !== "#update") section.hidden = true;
   opener.setAttribute("aria-controls", "update");
-  const mark = () => opener.setAttribute("aria-expanded", String(!section.hidden));
+  const mark = () => opener.setAttribute("aria-expanded", String(!section.hidden && !folding));
   mark();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // the page below slides with the form as it opens and folds; a press halfway turns it around from there
+  let run = null, folding = false;
+  const fold = (open) => {
+    const from = section.hidden ? 0 : section.offsetHeight, dim = section.hidden ? 0 : +getComputedStyle(section).opacity;
+    // the browser must not chase the growing form with the scroll position
+    document.documentElement.style.overflowAnchor = "none";
+    run?.cancel(); folding = !open; section.hidden = false;
+    if (still) { section.hidden = !open; folding = false; return; }
+    const cs = getComputedStyle(section), pad = [cs.paddingTop, cs.paddingBottom], full = section.offsetHeight;
+    const shut = { height: from + "px", opacity: dim, overflow: "clip", ...(open && !from ? { paddingTop: 0, paddingBottom: 0 } : {}) };
+    const end = open ? { height: full + "px", opacity: 1, overflow: "clip", paddingTop: pad[0], paddingBottom: pad[1] } : { height: 0, opacity: 0, overflow: "clip", paddingTop: 0, paddingBottom: 0 };
+    run = section.animate([shut, end], { duration: open ? 560 : 420, easing: "cubic-bezier(.4, 0, .1, 1)" });
+    run.onfinish = () => { run = null; if (!open) section.hidden = true; folding = false; };
+  };
   // pressed again, it folds the form away
   opener.addEventListener("click", (e) => {
     e.preventDefault();
-    const open = section.hidden;
-    section.hidden = !open;
-    section.classList.toggle("is-opening", open);
+    const open = section.hidden || folding;
+    fold(open);
     history.replaceState(null, "", open ? "#update" : location.pathname + location.search);
     mark();
     if (open) {
-      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       requestAnimationFrame(() => section.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" }));
     }
   });

@@ -188,7 +188,6 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .card-soon { margin-top: 12px; font: 600 16px/1.4 var(--ui); color: var(--soft); }
 @media (hover: hover) { a.card:hover .card-arrow { transform: translateX(8px); } a.card[aria-expanded="true"]:hover .card-arrow { transform: rotate(90deg); } }
 #update { padding: 0 var(--g) clamp(56px, 8vw, 130px); }
-#update.is-opening { animation: rise .5s var(--out); }
 .update { display: grid; gap: 38px; max-width: 860px; margin-top: 30px; font-family: var(--ui); }
 .up-step { margin-bottom: 14px; padding: 0; font: 800 30px/1 var(--head); }
 .up-step small { margin-left: 8px; font: 500 16px/1 var(--ui); color: var(--soft); }
