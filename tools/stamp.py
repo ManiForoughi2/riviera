@@ -8,12 +8,12 @@
 # preloads), which must match the names main.js imports letter for letter.
 import hashlib, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-assets = ["styles.css", "main.js", "sea.js", "under.js", "chart.js", "idle.js", "give.js", "update.js", "transit.js", "vendor/design-how/text-reveal.js", "vendor/design-how/ghosty-reveal.js"] + sorted(str(p.relative_to(root)) for p in (root / "css").glob("*.css"))
-pat = re.compile(r'((?:/|\./)?(?:styles\.css|css/m-[a-z]+\.css|css/chart(?:-m)?\.css|main\.js|sea\.js|under\.js|chart\.js|idle\.js|give\.js|update\.js|transit\.js|members\.js))(?:\?v=[0-9a-f]+)?(["\'])')
+assets = ["site.css", "site.js", "intro.js", "update.js"]
+pat = re.compile(r'((?:/|\./)?(?:site\.css|site\.js|intro\.js|update\.js))(?:\?v=[0-9a-f]+)?(["\'])')
 bare = lambda a: pat.sub(lambda m: m.group(1) + m.group(2), (root / a).read_text()).encode()
 v = hashlib.sha1(b"".join(bare(a) for a in assets)).hexdigest()[:8]
 changed = 0
-for f in list(root.glob("*.html")) + [root / "main.js"]:
+for f in list(root.glob("*.html")):
     s = f.read_text()
     t = pat.sub(lambda m: f"{m.group(1)}?v={v}{m.group(2)}", s)
     if t != s:
