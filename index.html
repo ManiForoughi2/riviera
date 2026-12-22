@@ -20,14 +20,14 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=3b25d4de">
+<link rel="stylesheet" href="site.css?v=d56f54c4">
 <script type="speculationrules">{"prefetch":[{"urls":["index.html","history.html","internships.html","alumni.html"],"eagerness":"immediate"},{"urls":["rush/"],"eagerness":"moderate"}],"prerender":[{"urls":["history.html","internships.html","alumni.html"],"eagerness":"moderate"}]}</script>
 <script>
 // the opening (intro.js) plays once per visit
 (function(){var d=document.documentElement;
 try{if(sessionStorage.getItem("opened")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("opened","1")}catch(_){return}
 d.classList.add("intro");var off=function(){d.classList.remove("intro","inking")},late=setTimeout(off,2500);
-import("./intro.js?v=3b25d4de").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
+import("./intro.js?v=d56f54c4").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
 document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
 </script>
 </head>
@@ -91,6 +91,12 @@ document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
     </div>
   </section>
 
+  <a class="give" href="alumni.html#club1848">
+    <h2 class="big up">Club 1848</h2>
+    <p><b>$18.48</b> a month<br><b>$1,848</b> for life</p>
+    <span class="card-arrow" aria-hidden="true">&rarr;</span>
+  </a>
+
   <section class="band">
     <img src="assets/logo.webp" alt="" width="421" height="720" loading="lazy">
     <h2 class="big up">Not for college days alone.</h2>
@@ -100,9 +106,10 @@ document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
 <footer class="foot">
   <img src="assets/logo-220.webp" alt="" width="129" height="220" loading="lazy">
   <p><b>Phi Gamma Delta</b>Alpha Sigma Chapter, Arizona State University</p>
+  <a href="alumni.html#club1848">Club 1848</a>
   <a href="https://www.instagram.com/asufiji/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
-<script type="module" src="site.js?v=3b25d4de"></script>
+<script type="module" src="site.js?v=d56f54c4"></script>
 </body>
 </html>
