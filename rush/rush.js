@@ -7,7 +7,7 @@ const head = document.querySelector("#list .head");
 const hero = document.querySelector(".hero");
 const btn = form.querySelector(".send");
 const need = [["name", "your name"], ["phone", "your phone number"], ["ig", "your Instagram"], ["grade", "your grade"], ["gpa", "your GPA"]];
-const handle = (v) => String(v || "").trim().replace(/^(https?:\/\/)?((www|m)\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
+const handle = (v) => String(v || "").trim().replace(/^(https?:\/\/)?((www|m)\.)?instagram\.com\//i, "").replace(/^https?:\/*/i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
 const ig = form.elements.ig;
 // the box already shows the @: a typed @ or a pasted profile link becomes just the handle
 const tidyIg = () => { const h = handle(ig.value); if (h !== ig.value) ig.value = h; };
