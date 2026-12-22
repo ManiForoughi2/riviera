@@ -99,6 +99,10 @@ button, input, textarea { font: inherit; color: inherit; }
 .fall figure + figure figcaption { padding-left: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
 .pair .film { height: min(74svh, 46vw); }
+.trio { grid-template-columns: 3fr 4fr 3fr; }
+.trio .film { height: 32vw; }
+.wide { position: relative; margin-top: var(--gap); }
+.wide .film { aspect-ratio: 7 / 4; }
 .pair .h { font-size: clamp(48px, 8vw, 140px); left: clamp(16px, 2vw, 32px); }
 .season { padding: clamp(28px, 3.2vw, 52px) 0 0; }
 .season .h { padding-inline: var(--g); }
@@ -208,6 +212,7 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .club-perks li { padding: 16px 0 26px; border-top: 1px solid rgba(255, 255, 255, .5); }
 .club-perks b { display: block; font: 800 clamp(30px, 2.9vw, 46px)/1 var(--head); }
 .club-perks span { display: block; margin-top: 6px; font-size: 19px; max-width: 28ch; }
+@media (min-width: 761px) { .club-perks { grid-template-columns: repeat(6, 1fr); } .club-perks li { grid-column: span 2; } .club-perks li:nth-child(n+4) { grid-column: span 3; } }
 .join-club { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(20px, 3vw, 40px); font-family: var(--ui); }
 .tier { position: relative; }
 .tier input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -307,6 +312,8 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   .film .h { font-size: 25vw; }
   .pair { grid-template-columns: 1fr; }
   .pair .film { height: 92vw; }
+  .trio .film { height: 80vw; }
+  .wide .film { aspect-ratio: 3 / 2; }
   .pair .h { font-size: 25vw; left: var(--g); }
   .three { grid-template-columns: 1fr 1fr; }
   .season .three .film:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }

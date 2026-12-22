@@ -20,14 +20,14 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=a766342e">
+<link rel="stylesheet" href="site.css?v=a1f8050b">
 <script type="speculationrules">{"prefetch":[{"urls":["index.html","history.html","internships.html","alumni.html"],"eagerness":"immediate"},{"urls":["rush/"],"eagerness":"moderate"}],"prerender":[{"urls":["history.html","internships.html","alumni.html"],"eagerness":"moderate"}]}</script>
 <script>
 // the opening (intro.js) plays once per visit
 (function(){var d=document.documentElement;
 try{if(sessionStorage.getItem("opened")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;sessionStorage.setItem("opened","1")}catch(_){return}
 d.classList.add("intro");var off=function(){d.classList.remove("intro","inking")},late=setTimeout(off,2500);
-import("./intro.js?v=a766342e").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
+import("./intro.js?v=a1f8050b").then(function(m){var go=function(){if(!d.classList.contains("intro"))return;clearTimeout(late);d.classList.add("inking");m.play({onOpen:function(){d.classList.remove("intro")},onDone:off})};
 document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
 </script>
 </head>
@@ -103,6 +103,6 @@ document.body?go():addEventListener("DOMContentLoaded",go)}).catch(off)})();
   <a href="https://www.instagram.com/asufiji/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
-<script type="module" src="site.js?v=a766342e"></script>
+<script type="module" src="site.js?v=a1f8050b"></script>
 </body>
 </html>
