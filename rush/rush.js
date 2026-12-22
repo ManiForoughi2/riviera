@@ -1,25 +1,10 @@
-// asufiji.com/rush: the sign-up form, and the two design.how effects (Ghosty reveal on the island print at
-// the top, Spray burst on the thank-you). a sign-up goes to a small sign-up service that only saves it.
+// asufiji.com/rush: the sign-up form. a sign-up goes to a small sign-up service that only saves it.
 const SIGNUP = ["https://asufiji-join.asufiji.workers.dev/"];
-const fx = import("../vendor/design-how/rush-fx.js?v=3");
-
-// the island print forms out of a soft cloud: Ghosty reveal's mask, slid up over the picture once it has
-// loaded. with reduced motion it is simply there
-const island = document.querySelector(".island");
-const art = island?.querySelector(".island-art");
-if (art && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  island.classList.add("js-reveal");
-  import("../vendor/design-how/ghosty-reveal.js").then(async ({ MASK_IN, rasterMask }) => {
-    const mask = await rasterMask(MASK_IN);
-    art.style.webkitMaskImage = art.style.maskImage = mask;
-    await art.decode().catch(() => {});
-    requestAnimationFrame(() => requestAnimationFrame(() => island.classList.add("is-in")));
-  }).catch(() => island.classList.remove("js-reveal"));
-}
-
 const form = document.querySelector(".form");
 const msg = form.querySelector(".msg");
 const done = document.querySelector(".done");
+const head = document.querySelector("#list .head");
+const hero = document.querySelector(".hero");
 const btn = form.querySelector(".send");
 const need = [["name", "your name"], ["phone", "your phone number"], ["ig", "your Instagram"], ["grade", "your grade"], ["gpa", "your GPA"]];
 const handle = (v) => String(v || "").trim().replace(/^(https?:\/\/)?((www|m)\.)?instagram\.com\//i, "").replace(/^@/, "").replace(/[/?#].*$/, "");
@@ -59,11 +44,13 @@ form.addEventListener("submit", async (e) => {
   }
   done.querySelector(".done-name").textContent = val("name").split(/\s+/)[0].replace(/^./, (c) => c.toUpperCase());
   // the form is much taller than the thank-you, so swapping them would leave the page scrolled down at the
-  // questions: put the thank-you in the middle of the screen straight away, once the new layout is in
-  form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+  // questions: put the thank-you in the middle of the screen straight away, once the new layout is in,
+  // but never so far down that the top of the diamond is cut off
+  form.hidden = head.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
   requestAnimationFrame(() => {
     const r = done.getBoundingClientRect();
-    window.scrollTo({ top: Math.max(0, scrollY + r.top - (innerHeight - r.height) / 2), behavior: "instant" });
+    window.scrollTo({ top: Math.max(0, Math.min(hero.offsetTop - 16, scrollY + r.top - (innerHeight - r.height) / 2)), behavior: "instant" });
   });
-  fx.then((m) => m.mountSpray(done.querySelector(".spray"))).catch(() => {});
+  // the diamond draws itself once more
+  hero.classList.add("again");
 });

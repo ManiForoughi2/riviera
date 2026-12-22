@@ -5,23 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spring Rush | FIJI at Arizona State</title>
 <meta name="description" content="FIJI Spring '27 rush at Arizona State. Get on the list and a rush chair will text you before rush week.">
-<meta name="theme-color" content="#b0503a">
+<meta name="theme-color" content="#000000">
 <link rel="canonical" href="https://asufiji.com/rush/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://asufiji.com/rush/">
 <meta property="og:title" content="FIJI Spring Rush">
 <meta property="og:description" content="Spring '27 at Arizona State. Get on the list.">
-<meta property="og:image" content="https://asufiji.com/assets/rush/og.jpg">
+<meta property="og:image" content="https://asufiji.com/assets/rush/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="FIJI Spring Rush 2027">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://asufiji.com/assets/rush/og.jpg">
+<meta name="twitter:image" content="https://asufiji.com/assets/rush/og.jpg?v=2">
 <link rel="icon" type="image/png" href="../assets/rush/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/rush/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/archivo-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/rush/island.webp" as="image" fetchpriority="high">
-<link rel="stylesheet" href="rush.css?v=7">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="rush.css?v=8">
 </head>
 <body>
 
@@ -31,12 +30,22 @@
 </header>
 
 <main>
-  <section class="block sheet" id="list">
-    <div class="island">
-      <img class="island-art" src="../assets/rush/island.webp" width="1000" height="1000" alt="" fetchpriority="high" decoding="async">
-      <img class="island-logo" src="../assets/rush/logo-oval.webp" width="811" height="316" alt="FIJI Spring Rush 2027" decoding="async">
+  <div class="hero" role="img" aria-label="Rush, Spring 2027">
+    <div class="mark">
+      <svg class="glow" viewBox="0 0 560 1000" aria-hidden="true"><path d="M280 8 552 500 280 992 8 500Z"/></svg>
+      <svg class="line" viewBox="0 0 560 1000" aria-hidden="true">
+        <linearGradient id="gap" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
+          <stop offset=".3" stop-color="#a00ad6"/><stop offset=".39" stop-color="#a00ad6" stop-opacity="0"/><stop offset=".625" stop-color="#a00ad6" stop-opacity="0"/><stop offset=".715" stop-color="#a00ad6"/>
+        </linearGradient>
+        <path pathLength="1" d="M279 9.8 280 8 552 500 280 992 279 990.2"/><path pathLength="1" d="M281 9.8 280 8 8 500 280 992 281 990.2"/>
+      </svg>
+      <p class="word">Rush</p>
+      <p class="when">Spring 2027</p>
     </div>
-    <h1 class="slab">Get on the list</h1>
+  </div>
+
+  <section class="block" id="list">
+    <h1 class="head">Get on the list</h1>
     <form class="form" novalidate>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <fieldset class="set">
@@ -49,7 +58,7 @@
       </fieldset>
       <fieldset class="set">
         <legend class="step">2. School</legend>
-        <div class="chips" role="radiogroup" aria-label="Grade">
+        <div class="chips four" role="radiogroup" aria-label="Grade">
           <label class="chip"><input type="radio" name="grade" value="Freshman" required><span>Freshman</span></label>
           <label class="chip"><input type="radio" name="grade" value="Sophomore"><span>Sophomore</span></label>
           <label class="chip"><input type="radio" name="grade" value="Junior"><span>Junior</span></label>
@@ -78,20 +87,17 @@
         </div>
       </fieldset>
       <div class="foot">
-        <button class="stamp send" type="submit"><span>Sign up</span></button>
+        <button class="send" type="submit"><span>Sign up</span></button>
         <p class="msg" role="status" aria-live="polite"></p>
       </div>
     </form>
     <div class="done" tabindex="-1" hidden>
-      <div class="spray" role="img" aria-label="A small screenprint in the rush colours that reprints itself every few seconds."><canvas></canvas></div>
-      <div>
-        <p class="done-head">You&#39;re on the list, <span class="done-name"></span>.</p>
-      </div>
+      <p class="done-head">You&rsquo;re on the list, <span class="done-name"></span>.</p>
     </div>
   </section>
 
   <section class="block" id="faq">
-    <h2 class="slab">Questions</h2>
+    <h2 class="head">Questions</h2>
     <div class="faq">
       <details class="qa"><summary>What is FIJI?</summary><p>FIJI is the nickname of Phi Gamma Delta, founded in 1848. Our chapter has been at Arizona State since 1965.</p></details>
       <details class="qa"><summary>Do I need to know anyone?</summary><p>No. Plenty of guys walk in knowing nobody. Come to an open night and talk to whoever&#39;s there.</p></details>
@@ -107,6 +113,6 @@
   <a href="../">asufiji.com</a>
 </footer>
 
-<script type="module" src="rush.js?v=10"></script>
+<script type="module" src="rush.js?v=11"></script>
 </body>
 </html>
