@@ -166,12 +166,8 @@ a.card .card-name { color: var(--purple); }
 .card-club { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 10px 40px; flex-direction: row-reverse; padding: clamp(18px, 2vw, 32px) clamp(18px, 2.2vw, 36px); border: 0; border-radius: 3px; background: var(--maroon); color: #fff; transition: background-color .2s; }
 a.card-club .card-name { flex: 1; color: #fff; font-size: clamp(64px, 10.6vw, 180px); line-height: .8; padding-top: .04em; order: 1; }
 .card-club .card-what { order: 0; margin: 0; max-width: none; font: 600 clamp(16px, 1.3vw, 20px)/1.2 var(--ui); white-space: nowrap; }
-.card-club b, .give b { font: 800 clamp(34px, 3.4vw, 56px)/1 var(--head); }
-.give { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: clamp(20px, 3vw, 52px); padding: clamp(24px, 3vw, 48px) var(--g); background: var(--maroon); color: #fff; text-decoration: none; transition: background-color .2s; }
-.give .big { --fit: 15vw; line-height: .8; }
-.give p { font: 600 clamp(16px, 1.3vw, 20px)/1.25 var(--ui); }
-.give .card-arrow { font: 800 clamp(64px, 9vw, 150px)/.7 var(--head); }
-@media (hover: hover) { .card-club:hover, .give:hover { background: #731633; } .give:hover .card-arrow { transform: translateX(10px); } }
+.card-club b { font: 800 clamp(34px, 3.4vw, 56px)/1 var(--head); }
+@media (hover: hover) { .card-club:hover { background: #731633; } }
 .card-arrow { transition: transform .35s var(--out); }
 a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .card-what { margin-top: 12px; max-width: 34ch; font-size: 20px; }
@@ -287,8 +283,6 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   a.card-club .card-name { font-size: 18.5vw; }
   .card-club .card-what { margin-top: 16px; }
   .card-club b { font-size: 32px; }
-  .give { grid-template-columns: 1fr auto; padding: 26px var(--g) 28px; }
-  .give .big { --fit: 25vw; grid-column: 1 / -1; }
   .fall .three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px var(--gap); }
   .fall .three .film { height: 62vw; }
   .fall figure:nth-child(2) { grid-column: 1 / -1; order: -1; }
