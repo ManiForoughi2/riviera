@@ -20,9 +20,12 @@
 <link rel="icon" type="image/png" href="../assets/rush/icon-64.png">
 <link rel="apple-touch-icon" href="../assets/rush/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="rush.css?v=8">
+<link rel="stylesheet" href="rush.css?v=9">
 </head>
 <body>
+
+<div class="lattice" aria-hidden="true"><i></i></div>
+<i class="meter" aria-hidden="true"></i>
 
 <header class="bar">
   <span class="bar-mark">ASU FIJI</span>
@@ -30,8 +33,9 @@
 </header>
 
 <main>
-  <div class="hero" role="img" aria-label="Rush, Spring 2027">
+  <div class="hero">
     <div class="mark">
+      <div class="fill" aria-hidden="true"><i></i></div>
       <svg class="glow" viewBox="0 0 560 1000" aria-hidden="true"><path d="M280 8 552 500 280 992 8 500Z"/></svg>
       <svg class="line" viewBox="0 0 560 1000" aria-hidden="true">
         <linearGradient id="gap" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000">
@@ -41,6 +45,13 @@
       </svg>
       <p class="word">Rush</p>
       <p class="when">Spring 2027</p>
+    </div>
+    <div class="pass" hidden>
+      <p class="pass-top"><span>ASU FIJI</span><span>Spring 2027</span></p>
+      <svg viewBox="0 0 560 1000" aria-hidden="true"><path d="M280 8 552 500 280 992 8 500Z"/></svg>
+      <p class="pass-rush">Rush</p>
+      <p class="pass-name"></p>
+      <p class="pass-more"><span></span><span></span></p>
     </div>
   </div>
 
@@ -113,6 +124,6 @@
   <a href="../">asufiji.com</a>
 </footer>
 
-<script type="module" src="rush.js?v=12"></script>
+<script type="module" src="rush.js?v=13"></script>
 </body>
 </html>

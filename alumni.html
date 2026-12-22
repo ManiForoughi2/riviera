@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/alumni-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4217e28a">
+<link rel="stylesheet" href="site.css?v=20782929">
 <script>
 // where the last link was pressed: the next page spreads from there
 addEventListener("pagereveal",function(e){if(!e.viewTransition)return;try{var p=JSON.parse(sessionStorage.getItem("press")||"null");if(p){var s=document.documentElement.style;s.setProperty("--x",p[0]+"px");s.setProperty("--y",p[1]+"px")}}catch(_){}});
@@ -40,8 +40,9 @@ addEventListener("click",function(e){try{sessionStorage.setItem("press",JSON.str
 </nav>
 
 <main>
-  <header class="top" style="--t:27vw;--tp:37vw">
-    <h1><span>Alumni</span></h1>
+  <header class="top top-pic" style="--t:17.5vw;--tp:37vw">
+    <div><h1><span>Alumni</span></h1></div>
+    <div class="film old" style="--pos:50% 50%"><picture><source srcset="assets/film/legacy.avif" type="image/avif"><img src="assets/film/legacy.jpg" alt="" loading="lazy" decoding="async"></picture><video data-src="assets/film/legacy.mp4" muted loop playsinline preload="none" aria-hidden="true"></video></div>
   </header>
   <section class="sheet" id="touch">
     <h2 class="h up">Stay in touch</h2>
@@ -49,6 +50,18 @@ addEventListener("click",function(e){try{sessionStorage.setItem("press",JSON.str
       <a class="card" href="#update">
         <h3 class="card-name">Info update <span class="card-arrow" aria-hidden="true">&rarr;</span></h3>
         <p class="card-what">Moved, new number or new job? Tell us in a minute so you keep hearing from the chapter.</p>
+      </a>
+      <a class="card" href="#club1848">
+        <h3 class="card-name">Club 1848 <span class="card-arrow" aria-hidden="true">&rarr;</span></h3>
+        <p class="card-what">Give back to the chapter, every month or once.</p>
+      </a>
+      <a class="card" href="https://www.instagram.com/asufijialumni/" target="_blank" rel="noopener">
+        <h3 class="card-name">Instagram <span class="card-arrow" aria-hidden="true">&rarr;</span></h3>
+        <p class="card-what">Follow @asufijialumni, the account for graduate brothers.</p>
+      </a>
+      <a class="card" href="https://www.facebook.com/groups/384210894952378" target="_blank" rel="noopener">
+        <h3 class="card-name">Facebook <span class="card-arrow" aria-hidden="true">&rarr;</span></h3>
+        <p class="card-what">Join the alumni group.</p>
       </a>
       <div class="card">
         <h3 class="card-name">Newsletter</h3>
@@ -105,6 +118,27 @@ addEventListener("click",function(e){try{sessionStorage.setItem("press",JSON.str
       <p class="up-done-line">Your update is in. The chapter will have it on file.</p>
     </div>
   </section>
+
+  <section class="club" id="club1848">
+    <h2 class="big up">Club 1848</h2>
+    <ul class="club-perks">
+      <li><b>Pig Dinner</b><span>A reserved seat at the Norris Pig Dinner.</span></li>
+      <li><b>Homecoming</b><span>A saved spot for FIJI on the Mountain.</span></li>
+      <li><b>The letter</b><span>Twice a year: news and where your money went.</span></li>
+      <li><b>The roster</b><span>Find brothers by city and industry.</span></li>
+      <li><b>First look</b><span>Résumés from brothers looking for internships.</span></li>
+      <li><b>The pin</b><span>A Club 1848 lapel pin, mailed when you join.</span></li>
+    </ul>
+    <form class="join-club" novalidate>
+      <label class="tier"><input type="radio" name="tier" value="monthly" checked><span><b>$18.48</b>a month</span></label>
+      <label class="tier"><input type="radio" name="tier" value="once"><span><b>$1,848</b>once, member for life</span></label>
+      <label class="up-field"><span>Full name</span><input class="up-input" name="name" autocomplete="name"></label>
+      <label class="up-field"><span>Email</span><input class="up-input" name="email" type="email" autocomplete="email"></label>
+      <button class="btn" type="submit">Join the list</button>
+      <p class="up-msg" role="status" aria-live="polite">Giving opens soon. We&rsquo;ll email you first.</p>
+    </form>
+    <p class="club-done" tabindex="-1" hidden>Thanks, <span></span>. We&rsquo;ll email you when giving opens.</p>
+  </section>
 </main>
 
 <footer class="foot">
@@ -113,7 +147,8 @@ addEventListener("click",function(e){try{sessionStorage.setItem("press",JSON.str
   <a href="https://www.instagram.com/asufiji/" target="_blank" rel="noopener">Instagram</a>
 </footer>
 
-<script type="module" src="site.js?v=4217e28a"></script>
-<script type="module" src="update.js?v=4217e28a"></script>
+<script type="module" src="site.js?v=20782929"></script>
+<script type="module" src="update.js?v=20782929"></script>
+<script type="module" src="club.js?v=20782929"></script>
 </body>
 </html>

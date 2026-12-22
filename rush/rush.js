@@ -15,6 +15,43 @@ ig.addEventListener("input", () => { if (/^@|instagram\.com/i.test(ig.value)) ti
 ig.addEventListener("change", tidyIg);
 form.addEventListener("input", (e) => { e.target.classList?.remove("bad"); e.target.closest(".chips")?.classList.remove("bad"); });
 
+// how far along: the five answers we need fill the diamond and the line across the top
+const root = document.documentElement;
+const answered = (k) => { const v = String(form.elements[k].value || "").trim(); return k === "phone" ? v.replace(/\D/g, "").length >= 10 : !!v; };
+const track = () => {
+  root.style.setProperty("--done", need.filter(([k]) => answered(k)).length / need.length);
+  form.querySelectorAll(".field").forEach((f) => f.classList.toggle("ok", answered(f.querySelector(".input").name)));
+};
+// a ten-digit number spaces itself out while it is typed; anything else (+44, a correction in the middle) is left alone
+const phone = form.elements.phone;
+phone.addEventListener("input", (e) => {
+  if (/^delete/.test(e.inputType || "") || phone.selectionStart !== phone.value.length || /[^\d\s().-]/.test(phone.value)) return;
+  const d = phone.value.replace(/\D/g, "");
+  if (d.length > 10 || d[0] === "1") return;
+  phone.value = d.length > 6 ? `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}` : d.length > 3 ? `(${d.slice(0, 3)}) ${d.slice(3)}` : d;
+});
+form.addEventListener("input", track); form.addEventListener("change", track);
+track();
+
+// the lattice follows a mouse; the pass tips toward it
+const pass = document.querySelector(".pass"), lattice = document.querySelector(".lattice");
+if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  let x = 0, y = 0, due = false;
+  addEventListener("pointermove", (e) => {
+    x = e.clientX; y = e.clientY;
+    if (due) return; due = true;
+    requestAnimationFrame(() => {
+      due = false; lattice.classList.add("on");
+      lattice.style.setProperty("--x", x + "px"); lattice.style.setProperty("--y", y + "px");
+      if (pass.hidden) return;
+      const r = pass.getBoundingClientRect();
+      pass.style.setProperty("--ry", ((x - r.left - r.width / 2) / innerWidth) * 22 + "deg");
+      pass.style.setProperty("--rx", ((r.top + r.height / 2 - y) / innerHeight) * 16 + "deg");
+    });
+  }, { passive: true });
+  root.addEventListener("pointerleave", () => lattice.classList.remove("on"));
+}
+
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
   form.querySelectorAll(".bad").forEach((x) => x.classList.remove("bad"));
@@ -43,6 +80,9 @@ form.addEventListener("submit", async (e) => {
     return;
   }
   done.querySelector(".done-name").textContent = val("name").split(/\s+/)[0].replace(/^./, (c) => c.toUpperCase());
+  pass.querySelector(".pass-name").textContent = val("name");
+  const [who, year] = pass.querySelectorAll(".pass-more span"); who.textContent = "@" + handle(val("ig")); year.textContent = val("grade");
+  hero.querySelector(".mark").hidden = true; pass.hidden = false; root.style.setProperty("--done", 0);
   // the form is much taller than the thank-you, so swapping them would leave the page scrolled down at the
   // questions: put the thank-you in the middle of the screen straight away, once the new layout is in,
   // but never so far down that the top of the diamond is cut off
@@ -51,6 +91,4 @@ form.addEventListener("submit", async (e) => {
     const r = done.getBoundingClientRect();
     window.scrollTo({ top: Math.max(0, Math.min(hero.offsetTop - 16, scrollY + r.top - (innerHeight - r.height) / 2)), behavior: "instant" });
   });
-  // the diamond draws itself once more
-  hero.classList.add("again");
 });

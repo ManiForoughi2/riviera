@@ -8,8 +8,8 @@
 # preloads), which must match the names main.js imports letter for letter.
 import hashlib, re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-assets = ["site.css", "site.js", "intro.js", "update.js"]
-pat = re.compile(r'((?:/|\./)?(?:site\.css|site\.js|intro\.js|update\.js))(?:\?v=[0-9a-f]+)?(["\'])')
+assets = ["site.css", "site.js", "intro.js", "update.js", "club.js"]
+pat = re.compile(r'((?:/|\./)?(?:site\.css|site\.js|intro\.js|update\.js|club\.js))(?:\?v=[0-9a-f]+)?(["\'])')
 bare = lambda a: pat.sub(lambda m: m.group(1) + m.group(2), (root / a).read_text()).encode()
 v = hashlib.sha1(b"".join(bare(a) for a in assets)).hexdigest()[:8]
 changed = 0

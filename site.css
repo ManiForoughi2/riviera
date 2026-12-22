@@ -8,7 +8,7 @@
 /* the fallback set to the headline face's narrow measure, so nothing jumps when it lands */
 @font-face { font-family: "Head Fallback"; src: local("Arial Narrow Bold"), local("Arial Bold"); size-adjust: 78%; ascent-override: 120%; }
 :root {
-  --ink: #161616; --soft: #55525c; --line: #d9d6de; --paper: #fff; --purple: #5b2d90; --deep: #45206f;
+  --ink: #161616; --soft: #55525c; --line: #d9d6de; --paper: #fff; --purple: #5b2d90; --deep: #45206f; --maroon: #8c1d40;
   --head: "Alumni Sans", "Head Fallback", sans-serif; --text: "Source Serif", Georgia, serif; --ui: "Albert Sans", system-ui, sans-serif;
   --g: clamp(20px, 4vw, 64px); --bar: 68px; --gap: 8px;
   --out: cubic-bezier(.16, 1, .3, 1); --quick: cubic-bezier(.2, .7, .2, 1);
@@ -44,15 +44,28 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 /* the front page: the name as large as the column allows, a rule, a line, and the film beside it */
-.front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(calc(100svh - var(--bar)), 62vw); }
+.front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: calc(100svh - var(--bar)); min-height: 480px; max-height: 64vw; }
 .name { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 3vw, 48px) var(--g); }
-.name h1 { font: 800 min(calc((50vw - 2 * var(--g)) / .925), 92svh)/.7 var(--head); letter-spacing: -.005em; color: var(--purple); display: flex; margin-left: -.035em; padding-top: .012em; overflow: clip; }
-.name p { padding-top: 16px; border-top: 2px solid var(--ink); font: 800 clamp(36px, 4.3vw, 76px)/.92 var(--head); letter-spacing: -.005em; }
+/* arizona state is set to exactly the width of FIJI under it */
+.name { --n: min(calc((50vw - 2 * var(--g)) / .925), calc((min(100svh - var(--bar), 64vw) - 170px) / .8)); }
+.name .state { font: 800 calc(var(--n) * .2093)/.6 var(--head); color: var(--maroon); text-transform: uppercase; white-space: nowrap; padding-top: .06em; margin-bottom: calc(var(--n) * .075); overflow: clip; }
+.state span { display: block; }
+.name h1 { font: 800 var(--n)/.7 var(--head); letter-spacing: -.005em; color: var(--purple); display: flex; margin-left: -.035em; padding-top: .012em; overflow: clip; }
+.name .line { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
+.name p { font: 800 clamp(36px, 3.9vw, 72px)/.92 var(--head); letter-spacing: -.005em; white-space: nowrap; }
+.name small { font: 500 15px/1.4 var(--ui); text-align: right; }
 /* every other page opens with its name */
 .top { padding: clamp(28px, 4vw, 64px) var(--g) 0; }
 .top h1 { font: 800 min(var(--t, 24vw), 400px)/.8 var(--head); letter-spacing: -.012em; color: var(--purple); margin-left: -.03em; padding: .04em 0 .12em; overflow: clip; }
 .top h1 span, .name h1 span { display: block; }
 .top p { margin-top: 12px; }
+
+/* a title with a picture beside it */
+.top-pic { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; padding: 0; }
+.top-pic > div:first-child { padding: clamp(28px, 4vw, 64px) var(--g) clamp(20px, 2.4vw, 36px); }
+.top-pic .film { height: clamp(320px, 40vw, 620px); }
+.top-pic .old { height: auto; aspect-ratio: 13 / 8; }
+.top-pic h1 { font-size: min(var(--t, 24vw), 340px); }
 
 /* type */
 .big { font: 800 var(--fit, 11vw)/.86 var(--head); letter-spacing: -.012em; }
@@ -69,6 +82,20 @@ button, input, textarea { font: inherit; color: inherit; }
 .film video.on { opacity: 1; }
 .film .h { position: absolute; left: var(--g); bottom: clamp(18px, 2.6vw, 40px); z-index: 1; color: #fff; font-size: clamp(64px, 13vw, 220px); }
 .film.shade::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(16, 8, 28, .62)); }
+/* arizona state */
+.asu { height: min(calc(100svh - var(--bar)), 66vw); }
+.asu .h { font-size: clamp(64px, 13vw, 220px); }
+.hill { display: grid; grid-template-columns: 8fr 4fr; margin-top: var(--gap); background: var(--maroon); color: #fff; }
+.hill .film { aspect-ratio: 1190 / 628; }
+.hill div:last-child { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(20px, 2.4vw, 40px); }
+.hill .h { font-size: clamp(56px, 7.4vw, 124px); }
+.hill p { font: 600 clamp(16px, 1.3vw, 20px)/1.4 var(--ui); }
+.fall { padding: clamp(40px, 6vw, 96px) 0 0; }
+.fall .h { padding: 0 var(--g) clamp(18px, 2.4vw, 36px); }
+.fall .three { display: grid; grid-template-columns: 10fr 14fr 10fr; gap: var(--gap); }
+.fall .three .film { aspect-ratio: auto; height: 37vw; }
+.fall figcaption { padding: 12px 0 0 var(--g); font: 600 17px/1.3 var(--ui); }
+.fall figure + figure figcaption { padding-left: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); margin-top: var(--gap); }
 .pair .film { height: min(74svh, 46vw); }
 .pair .h { font-size: clamp(48px, 8vw, 140px); left: clamp(16px, 2vw, 32px); }
@@ -79,8 +106,9 @@ button, input, textarea { font: inherit; color: inherit; }
 .three .film { aspect-ratio: 9 / 14; }
 .legacy { display: grid; grid-template-columns: 7fr 5fr; align-items: end; gap: clamp(24px, 4vw, 72px); padding: clamp(56px, 8vw, 130px) var(--g) clamp(56px, 8vw, 130px) 0; }
 /* cropped from the bottom: the top of these frames is a sign with the letters, which stay off the site */
-.legacy .film { aspect-ratio: 13 / 8; --pos: 50% 100% !important; }
-.legacy .film img, .legacy .film video { transform-origin: 50% 100%; }
+.legacy .film { aspect-ratio: 13 / 8; }
+.legacy .film, .film.old { --pos: 50% 100% !important; }
+.legacy .film img, .legacy .film video, .old img, .old video { transform-origin: 50% 100%; }
 .legacy .h { font-size: clamp(64px, 11vw, 190px); }
 .legacy .lead { margin-top: 18px; }
 .band { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 4vw, 72px); padding: clamp(40px, 5vw, 84px) var(--g); background: var(--purple); color: #fff; }
@@ -102,10 +130,22 @@ button, input, textarea { font: inherit; color: inherit; }
 .logo { display: grid; place-items: center; height: clamp(120px, 13vw, 190px); border-bottom: 1px solid var(--line); border-left: 1px solid var(--line); font-size: clamp(9px, .92vw, 13px); }
 .logo:nth-child(4n + 1) { border-left: 0; }
 .logo-mark { display: block; max-width: 84%; background: var(--ink); -webkit-mask: var(--src) center / contain no-repeat; mask: var(--src) center / contain no-repeat; }
+.logo { position: relative; isolation: isolate; }
+/* ink floods the tile from the point where the cursor came in, and the logo turns white */
+.logo::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--purple); clip-path: circle(0 at var(--x, 50%) var(--y, 50%)); transition: clip-path .55s var(--out); }
+.logo:nth-child(3n + 2)::before { background: var(--maroon); }
+.logo-mark, .logo-text span { transition: background-color .25s, color .25s, transform .55s var(--out); }
+@media (hover: hover) {
+  .logo:hover::before { clip-path: circle(150% at var(--x, 50%) var(--y, 50%)); }
+  .logo:hover .logo-mark { background: #fff; transform: scale(1.1); }
+  .logo:hover.logo-text span { color: #fff; transform: scale(1.1); }
+}
 .logo-text span { font: 700 2.5em/1 var(--head); }
 
 /* alumni */
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--g); margin-top: clamp(24px, 3vw, 48px); }
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px var(--g); margin-top: clamp(24px, 3vw, 48px); }
+.card { grid-column: span 2; }
+.card:nth-child(-n + 2) { grid-column: span 3; }
 .card { display: block; padding: 20px 0 26px; border-top: 2px solid var(--ink); text-decoration: none; }
 .card-name { display: flex; justify-content: space-between; font: 800 clamp(40px, 4.6vw, 72px)/.9 var(--head); }
 a.card .card-name { color: var(--purple); }
@@ -142,6 +182,26 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .up-done-line { margin-top: 12px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
+/* club 1848: a template. tiers and perks are here; giving is switched on in club.js */
+.club { background: var(--maroon); color: #fff; padding: clamp(48px, 7vw, 116px) var(--g); }
+.club .big { --fit: calc((100vw - 2 * var(--g)) / 3.62); margin-left: -.03em; white-space: nowrap; }
+.club-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 3vw, 48px); margin-top: clamp(20px, 3vw, 44px); }
+.club-perks li { padding: 16px 0 26px; border-top: 1px solid rgba(255, 255, 255, .5); }
+.club-perks b { display: block; font: 800 clamp(30px, 2.9vw, 46px)/1 var(--head); }
+.club-perks span { display: block; margin-top: 6px; font-size: 19px; max-width: 28ch; }
+.join-club { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: clamp(20px, 3vw, 40px); font-family: var(--ui); }
+.tier { position: relative; }
+.tier input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.tier > span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 20px; padding: clamp(16px, 2vw, 28px); border: 2px solid rgba(255, 255, 255, .6); border-radius: 3px; font: 600 17px/1.3 var(--ui); transition: background-color .2s, color .2s, border-color .2s; }
+.tier b { font: 800 clamp(52px, 6.6vw, 108px)/.8 var(--head); padding-top: .08em; }
+.tier input:checked + span { background: #fff; border-color: #fff; color: var(--maroon); }
+.tier input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
+.club .up-field { color: #fff; }
+.club .up-input { color: var(--ink); border-color: #fff; }
+.club .btn { background: #fff; color: var(--maroon); min-height: 56px; font-size: 17px; }
+.club .up-msg { color: #fff; align-self: center; }
+.club-done { margin-top: clamp(20px, 3vw, 40px); font: 800 clamp(40px, 5vw, 76px)/.95 var(--head); outline: 0; }
+
 /* 404 and the members shell */
 .lost { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 28px; font: 600 17px/1 var(--ui); }
 .login { display: grid; gap: 10px; max-width: 420px; font-family: var(--ui); }
@@ -157,9 +217,9 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 
 /* the opening (intro.js): white until the pen starts, and the page's own first moves wait for it */
 .intro { overflow: hidden; }
-.intro body::before { content: ""; position: fixed; inset: 0; z-index: 98; background: #fff; }
+.intro body::before { content: ""; position: fixed; inset: 0; z-index: 98; background: var(--purple); }
 .intro.inking body::before { content: none; }
-.intro .name span, .intro .name p { animation-play-state: paused !important; }
+.intro .name span, .intro .name .line { animation-play-state: paused !important; }
 .intro-ink { position: fixed; inset: 0; z-index: 99; width: 100%; height: 100%; }
 
 /* motion */
@@ -171,7 +231,7 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 @media (prefers-reduced-motion: no-preference) {
   /* names and headings come up from behind their own line, once */
   .name h1 span, .top h1 span { animation: up .9s var(--out) both; animation-delay: calc(60ms + var(--i, 0) * 60ms); }
-  .name p { animation: rise .8s var(--out) .4s both; }
+  .name .line { animation: rise .8s var(--out) .4s both; }
   .js .up .m { display: inline-block; overflow: clip; vertical-align: top; padding: .06em .04em .18em; margin: -.06em -.04em -.18em; }
   .js .up .m > span { display: block; transform: translateY(130%); transition: transform .85s var(--out); transition-delay: calc(var(--i) * 65ms); }
   .js .up.in .m > span { transform: none; }
@@ -195,10 +255,32 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   .links a:not(.join) { padding: 14px 0 12px; border-bottom: 1px solid var(--line); font: 800 56px/.9 var(--head); }
   .links a:not(.join)::after { display: none; }
   .links a[aria-current] { color: var(--purple); }
-  .front { grid-template-columns: 1fr; min-height: 0; }
+  .front { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .name { gap: 18px; padding: 22px var(--g) 18px; }
-  .name h1 { font-size: calc((100vw - 2 * var(--g)) / .925); }
-  .name p { padding-top: 14px; font-size: 10.6vw; white-space: nowrap; }
+  .name h1 { font-size: calc((100vw - 2 * var(--g)) / .94); }
+  .front { height: auto; max-height: none; }
+  .name { --n: calc((100vw - 2 * var(--g)) / .94); }
+  .name .line { padding-top: 14px; }
+  .card, .card:nth-child(-n + 2) { grid-column: 1 / -1; }
+  .fall .three { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px var(--gap); }
+  .fall .three .film { height: 62vw; }
+  .fall figure:nth-child(2) { grid-column: 1 / -1; order: -1; }
+  .fall .three figure:nth-child(2) .film { height: 86vw; }
+  .fall figure:nth-child(2) figcaption { padding-left: var(--g); }
+  .name .line p { font-size: 10.6vw; }
+  .name small { display: none; }
+  .top-pic { grid-template-columns: minmax(0, 1fr); }
+  .top-pic > div:first-child { padding: 22px var(--g) 18px; }
+  .top-pic .film { height: 78vw; }
+  .top-pic .old { height: auto; }
+  .asu { height: 104vw; }
+  .hill { grid-template-columns: 1fr; }
+  .hill .film { aspect-ratio: 5 / 4; }
+  .hill div:last-child { gap: 10px; padding: 18px var(--g) 24px; }
+  .hill .h { font-size: 19vw; }
+  .club-perks { grid-template-columns: 1fr; }
+  .club-perks li { padding: 14px 0 18px; }
+  .join-club { grid-template-columns: 1fr; }
   .front .film { height: 112vw; }
   .top h1 { font-size: var(--tp, 30vw); }
   .film .h { font-size: 25vw; }
@@ -206,7 +288,7 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   .pair .film { height: 92vw; }
   .pair .h { font-size: 25vw; left: var(--g); }
   .three { grid-template-columns: 1fr 1fr; }
-  .three .film:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+  .season .three .film:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
   .legacy { grid-template-columns: 1fr; padding-right: 0; }
   .legacy > div:last-child { padding-inline: var(--g); }
   .legacy .h { font-size: 27vw; }

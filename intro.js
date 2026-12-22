@@ -1,8 +1,8 @@
-// the opening, on the home page only. a purple pen writes "asu", its ink floods the screen, a white pen
-// writes "fiji" on that ink, the three dots land, and the second flood opens onto the page itself.
+// the opening, on the home page only, once per visit. on a purple screen a white pen writes "asu fiji" in
+// one go, the three dots land, and the letters flood outward and open onto the page itself.
 // the idea, and the zoom-and-swell flood, are from ink-flood (https://design.how/vault/ink-flood, MIT,
 // Arlan Marat). the letters are the outlines of Pacifico (OFL), so no font is loaded for them.
-// index.html decides whether it plays: once per visit, slow the first time ever, about twice as fast after.
+// index.html decides whether it plays.
 const PURPLE = "#5b2d90", VIOLET = "#8a55d6", LILAC = "#cdb2f2";
 const WORDS = {
   asu: {
@@ -51,20 +51,29 @@ function trace(route) {
   return { steps: out, len };
 }
 
-// milliseconds, at the speed of a first visit
-const T = { asu: [80, 620], flood1: [600, 900], fiji: [860, 1520], dots: [1470, 1540, 1610], flood2: [1800, 2380] };
+// milliseconds
+const T = { pen: [90, 1330], dots: [1200, 1290, 1380], flood: [1680, 2320] };
 
-export function play({ fast, onOpen, onDone }) {
+export function play({ onOpen, onDone }) {
   const canvas = document.createElement("canvas");
   canvas.className = "intro-ink"; canvas.setAttribute("aria-hidden", "true");
   const ctx = canvas.getContext("2d");
   if (!ctx) { onOpen(); onDone(); return; }
   document.body.append(canvas);
-  for (const w of Object.values(WORDS)) { w.stem = new Path2D(w.d); w.path = new Path2D(w.d + (w.tops || "")); Object.assign(w, trace(w.route)); }
-  let W, H, dpr, dots;
+  const { asu, fiji } = WORDS;
+  for (const w of [asu, fiji]) Object.assign(w, trace(w.route));
+  const total = asu.len + fiji.len;
+  let W, H, dpr, dots, box, ink, stems;
   const size = () => {
     dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
+    // side by side on a wide screen, one over the other on a tall one
+    const tall = H > W;
+    asu.at = [0, 0]; fiji.at = tall ? [62, 520] : [742, 0];
+    box = tall ? [0, -240, 690, 750] : [16, -470, 1322, 228];
+    const moved = (d, [x, y]) => { const p = new Path2D(); p.addPath(new Path2D(d), new DOMMatrix([1, 0, 0, 1, x, y])); return p; };
+    stems = [moved(asu.d, asu.at), moved(fiji.d, fiji.at)];
+    ink = new Path2D(); ink.addPath(stems[0]); ink.addPath(stems[1]); ink.addPath(moved(fiji.tops, fiji.at));
     // the print screen: a 45 degree dot pattern, the grain of the newspaper
     const c = document.createElement("canvas"), n = Math.round(6 * dpr); c.width = c.height = n;
     const x = c.getContext("2d"); x.fillStyle = "#1c0838";
@@ -73,32 +82,31 @@ export function play({ fast, onOpen, onDone }) {
   };
   size(); addEventListener("resize", size);
 
-  // put the word in the middle, zoomed about its own centre
-  const place = (w, zoom) => {
-    const [x0, y0, x1, y1] = w.box, bw = x1 - x0, bh = y1 - y0;
-    const s = Math.min((W * 0.74) / bw, (H * (bh > 400 ? 0.62 : 0.4)) / bh) * zoom;
-    ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (W / 2 - s * (x0 + bw / 2)), dpr * (H / 2 - s * (y0 + bh / 2)));
-    return s;
+  // put the words in the middle, zoomed about their own centre
+  const place = (zoom) => {
+    const [x0, y0, x1, y1] = box, bw = x1 - x0, bh = y1 - y0;
+    const k = Math.min((W * 0.8) / bw, (H * 0.6) / bh) * zoom;
+    ctx.setTransform(dpr * k, 0, 0, dpr * k, dpr * (W / 2 - k * (x0 + bw / 2)), dpr * (H / 2 - k * (y0 + bh / 2)));
+    return k;
   };
-  const write = (w, k, color) => {
-    place(w, 1);
-    ctx.save(); ctx.clip(w.stem);
-    ctx.beginPath();
-    for (const p of w.steps) { if (p.at > k * w.len) break; if (p.move) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
-    ctx.lineWidth = w.pen; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = color; ctx.stroke();
-    ctx.restore();
+  // one pen, one pass: it goes straight from the u to the f
+  const write = (done) => {
+    [asu, fiji].forEach((w, i) => {
+      const upto = done * total - (i ? asu.len : 0); if (upto <= 0) return;
+      place(1); ctx.save(); ctx.clip(stems[i]); ctx.translate(...w.at); ctx.beginPath();
+      for (const p of w.steps) { if (p.at > upto) break; if (p.move) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); }
+      ctx.lineWidth = w.pen; ctx.lineCap = ctx.lineJoin = "round"; ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.restore();
+    });
   };
   // zoom and swell at once: the zoom does the early work, the swell closes the gaps between the strokes
-  const flood = (w, k, extra, color) => {
-    const reach = Math.hypot(W, H), s = place(w, 1 + 2.2 * surge(k) * k);
-    ctx.fillStyle = ctx.strokeStyle = color;
-    ctx.lineJoin = ctx.lineCap = "round";
-    ctx.lineWidth = Math.max(0.01, (reach * 0.9 * Math.pow(k, 1.9) + extra) / s);
-    ctx.fill(w.path); ctx.stroke(w.path);
+  const flood = (k, extra, color) => {
+    const m = place(1 + 1.6 * surge(k) * k);
+    ctx.fillStyle = ctx.strokeStyle = color; ctx.lineJoin = ctx.lineCap = "round";
+    ctx.lineWidth = Math.max(0.01, (Math.hypot(W, H) * 0.95 * Math.pow(k, 1.9) + extra) / m);
+    ctx.fill(ink); ctx.stroke(ink);
   };
 
   let t0 = 0, skip = 0, opened = false, over = false;
-  const speed = fast ? 2.1 : 1;
   const hurry = () => { if (!skip && !opened) skip = 1; };
   const kinds = ["pointerdown", "keydown", "wheel", "touchmove"];
   kinds.forEach((n) => addEventListener(n, hurry, { passive: true }));
@@ -111,40 +119,28 @@ export function play({ fast, onOpen, onDone }) {
   const draw = (now) => {
     if (over) return;
     t0 ||= now;
-    let t = (now - t0) * speed;
+    let t = now - t0;
     // a tap, a key or a scroll goes straight to the page
-    if (skip === 1) { t0 = now - T.flood2[0] / speed; t = T.flood2[0]; skip = 2; }
-    const { asu, fiji } = WORDS;
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.globalCompositeOperation = "source-over";
-    const k1 = part(t, ...T.flood1), k2 = part(t, ...T.flood2);
-    ctx.fillStyle = k1 >= 1 ? PURPLE : "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    if (k1 >= 1) { ctx.globalAlpha = 0.2; ctx.fillStyle = dots; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1; }
-    if (k1 < 1) {
-      if (k1 > 0) { flood(asu, k1, 70 * k1, LILAC); flood(asu, k1, 0, PURPLE); }
-      else write(asu, inOut(part(t, ...T.asu)), PURPLE);
-    } else if (!k2) {
-      write(fiji, inOut(part(t, ...T.fiji)), "#fff");
-    }
-    if (t > T.dots[0] && !k2) {
-      place(fiji, 1); ctx.fillStyle = "#fff";
+    if (skip === 1) { t0 = now - T.flood[0]; t = T.flood[0]; skip = 2; }
+    const k = part(t, ...T.flood);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = PURPLE; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalAlpha = 0.2; ctx.fillStyle = dots; ctx.fillRect(0, 0, canvas.width, canvas.height); ctx.globalAlpha = 1;
+    if (!k) {
+      write(inOut(part(t, ...T.pen)));
+      place(1); ctx.translate(...fiji.at); ctx.fillStyle = "#fff";
       fiji.dots.forEach(([x, y], i) => {
-        const k = part(t, T.dots[i], T.dots[i] + 190); if (!k) return;
-        // the outline has the exact dot; a round one grows through it and settles to it
-        ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, 45 * back(k), 39 * back(k), -0.25, 0, 7); ctx.fill(); ctx.restore();
+        const d = part(t, T.dots[i], T.dots[i] + 200); if (!d) return;
+        ctx.beginPath(); ctx.ellipse(x, y, 45 * back(d), 39 * back(d), -0.25, 0, 7); ctx.fill();
       });
-    }
-    if (k2) {
+    } else {
       if (!opened) { opened = true; onOpen(); }
       // two rings of lighter ink run ahead of the opening, then the page shows where the ink has been
-      flood(fiji, k2, 190 * k2, VIOLET);
-      flood(fiji, k2, 90 * k2, LILAC);
-    }
-    if (k2) {
-      ctx.globalCompositeOperation = "destination-out"; flood(fiji, k2, 0, "#000");
-      const veil = 1 - part(k2, 0, 0.45);
+      flood(k, 190 * k, VIOLET); flood(k, 90 * k, LILAC);
+      ctx.globalCompositeOperation = "destination-out"; flood(k, 0, "#000");
+      const veil = 1 - part(k, 0, 0.45);
       if (veil) { ctx.globalCompositeOperation = "destination-over"; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = `rgba(255,255,255,${veil})`; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-      if (k2 >= 1) return end();
+      if (k >= 1) return end();
     }
     requestAnimationFrame(draw);
   };

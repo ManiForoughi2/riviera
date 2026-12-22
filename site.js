@@ -40,6 +40,13 @@ if (!calm) {
   document.querySelectorAll("video").forEach((v) => films.observe(v));
 }
 
+// ---------- the logo wall ----------
+// the ink on a company's tile starts where the cursor came in, and drains to where it left
+document.querySelectorAll(".logo").forEach((el) => {
+  const at = (e) => { const r = el.getBoundingClientRect(); el.style.setProperty("--x", e.clientX - r.left + "px"); el.style.setProperty("--y", e.clientY - r.top + "px"); };
+  el.addEventListener("pointerenter", at); el.addEventListener("pointerleave", at);
+});
+
 // ---------- phone menu ----------
 const menu = document.querySelector(".menu"), bar = document.querySelector(".bar");
 if (menu) {
