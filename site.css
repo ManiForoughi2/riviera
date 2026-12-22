@@ -167,7 +167,7 @@ figcaption.on { position: absolute; left: 0; bottom: 0; z-index: 1; padding: 9px
 .card-name { display: flex; justify-content: space-between; font: 800 clamp(34px, 3.7vw, 62px)/.9 var(--head); }
 a.card .card-name { color: var(--purple); }
 /* club 1848 leads the links */
-.card-club { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 10px 40px; flex-direction: row-reverse; padding: clamp(18px, 2vw, 32px) clamp(18px, 2.2vw, 36px); border: 0; border-radius: 3px; background: var(--maroon); color: #fff; transition: background-color .3s ease-out, transform .2s var(--quick); }
+.card-club { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: end; gap: 10px 40px; flex-direction: row-reverse; padding: clamp(18px, 2vw, 32px) clamp(18px, 2.2vw, 36px); border: 0; border-radius: 14px; background: var(--maroon); color: #fff; transition: background-color .3s ease-out, transform .2s var(--quick); }
 .card-club:active { transform: scale(.992); }
 a.card-club .card-name { flex: 1; color: #fff; font-size: clamp(64px, 10.6vw, 180px); line-height: .8; padding-top: .04em; order: 1; }
 .card-club .card-what { order: 0; margin: 0; max-width: none; font: 600 clamp(16px, 1.3vw, 20px)/1.2 var(--ui); white-space: nowrap; }
@@ -215,36 +215,42 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .up-done-line { margin-top: 12px; }
 @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
 
-/* club 1848: a template. tiers and perks are here; giving is switched on in club.js */
-.club { background: var(--maroon); color: #fff; padding: clamp(48px, 7vw, 116px) var(--g); }
-.club .big { --fit: calc((100vw - 2 * var(--g)) / 3.62); margin-left: -.03em; white-space: nowrap; }
-.club-perks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 clamp(20px, 3vw, 48px); margin-top: clamp(20px, 3vw, 44px); }
-.club-perks li { position: relative; padding: 16px 0 26px; }
-.club-perks li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgba(255, 255, 255, .5); transform-origin: left; }
-.club-perks b { display: block; font: 800 clamp(30px, 2.9vw, 46px)/1 var(--head); }
-.club-perks span { display: block; margin-top: 6px; font-size: 19px; max-width: 28ch; }
-@media (min-width: 761px) { .club-perks { grid-template-columns: repeat(6, 1fr); } .club-perks li { grid-column: span 2; } .club-perks li:nth-child(n+4) { grid-column: span 3; } }
-.join-club { margin-top: clamp(20px, 3vw, 40px); font-family: var(--ui); }
-/* one white panel slides between the two prices */
-.tiers { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.tiers::before { content: ""; position: absolute; left: 0; top: 0; width: calc(50% - 7px); height: 100%; border-radius: 3px; background: #fff; transition: transform .5s var(--out); }
-.tiers:has([value="once"]:checked)::before { transform: translateX(calc(100% + 14px)); }
-.join-body, .join-fields { display: grid; }
-.join-body { margin-top: 14px; }
-.join-body > * { grid-area: 1 / 1; }
-.join-fields { grid-template-columns: 1fr 1fr; gap: 14px; transition: opacity .2s, visibility .2s; }
-.sent .join-fields { opacity: 0; visibility: hidden; }
+/* club 1848: the name and what a member gets on the left, one white card to join on the right. giving is
+   switched on in club.js */
+.club { background: var(--maroon); color: #fff; padding: clamp(44px, 6vw, 100px) var(--g); }
+.club-in { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 33vw, 500px); grid-template-rows: auto 1fr; gap: clamp(20px, 2.6vw, 40px) clamp(40px, 7vw, 120px); }
+.club .big { --fit: clamp(110px, 14.4vw, 260px); margin-left: -.03em; white-space: nowrap; }
+.club-perks { align-self: end; }
+.club-perks li { position: relative; display: grid; grid-template-columns: minmax(130px, 4fr) 7fr; gap: 4px 24px; align-items: baseline; padding: 17px 0; }
+.club-perks li::before { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: rgba(255, 255, 255, .32); transform-origin: left; }
+.club-perks b { font: 800 clamp(27px, 2.1vw, 34px)/1 var(--head); }
+.club-perks span { font: 500 17px/1.45 var(--ui); }
+.join-club { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: clamp(20px, 2vw, 32px); border-radius: 14px; background: #fff; color: var(--ink); font-family: var(--ui); }
+/* one maroon thumb slides between the two ways to give */
+.tiers { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-width: 0; padding: 4px; border-radius: 10px; background: #f3f0f4; }
+.tiers::before { content: ""; position: absolute; left: 4px; top: 4px; width: calc(50% - 4px); height: calc(100% - 8px); border-radius: 7px; background: var(--maroon); transition: transform .45s var(--out); }
+.tiers:has([value="once"]:checked)::before { transform: translateX(100%); }
 .tier { position: relative; }
 .tier input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.tier > span { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 20px; padding: clamp(16px, 2vw, 28px); height: 100%; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .6); border-radius: 3px; font: 600 17px/1.3 var(--ui); transition: color .22s ease-out; }
-.tier b { font: 800 clamp(52px, 6.6vw, 108px)/.8 var(--head); padding-top: .08em; }
-.tier input:checked + span { color: var(--maroon); }
-.tier input:focus-visible + span { outline: 3px solid #fff; outline-offset: 3px; }
-.club .up-field { color: #fff; }
-.club .up-input { color: var(--ink); border-color: #fff; }
-.club .btn { background: #fff; color: var(--maroon); min-height: 56px; font-size: 17px; }
-.club .up-msg { color: #fff; align-self: center; }
-.club-done { align-self: start; padding-top: 10px; font: 800 clamp(40px, 5vw, 76px)/.95 var(--head); outline: 0; }
+.tier span { position: relative; display: grid; place-items: center; min-height: 46px; border-radius: 7px; font: 600 16px/1 var(--ui); color: var(--soft); pointer-events: none; transition: color .2s ease-out; }
+.tier input:checked + span { color: #fff; }
+.tier input:focus-visible + span { outline: 3px solid var(--maroon); outline-offset: 3px; }
+.price { display: grid; margin: 26px 0 22px; }
+.price p { grid-area: 1 / 1; display: flex; align-items: baseline; gap: 10px; font: 500 18px/1 var(--ui); color: var(--soft); transition: opacity .2s ease-out, transform .5s var(--out), visibility .2s; }
+.price b { font: 800 clamp(76px, 7.4vw, 112px)/.78 var(--head); letter-spacing: -.01em; color: var(--ink); }
+.join-club:has([value="monthly"]:checked) .is-once, .join-club:has([value="once"]:checked) .is-monthly { opacity: 0; visibility: hidden; }
+.join-club:has([value="monthly"]:checked) .is-once { transform: translateX(28px); }
+.join-club:has([value="once"]:checked) .is-monthly { transform: translateX(-28px); }
+.join-body, .join-fields { display: grid; }
+.join-body > * { grid-area: 1 / 1; }
+.join-fields { gap: 14px; transition: opacity .2s, visibility .2s; }
+.sent .join-fields { opacity: 0; visibility: hidden; }
+.club .up-input { border: 1px solid #c9c4cf; border-radius: 8px; }
+.club .up-input:focus { outline: 2px solid var(--maroon); outline-offset: -1px; border-color: var(--maroon); }
+.club .btn { width: 100%; min-height: 54px; margin-top: 4px; border-radius: 8px; background: var(--maroon); font-size: 17px; }
+@media (hover: hover) { .club .btn:hover { background: #731633; } }
+.club .up-msg { margin: 0; font-size: 15px; color: var(--soft); text-align: center; }
+.club-done { align-self: start; padding-top: 4px; font: 800 clamp(38px, 3.2vw, 50px)/.98 var(--head); outline: 0; }
 
 /* 404 and the members shell */
 .lost { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 28px; margin-top: 28px; font: 600 17px/1 var(--ui); }
@@ -265,6 +271,11 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
 .intro.inking body::before { content: none; }
 .intro .name span, .intro .name .line { animation-play-state: paused !important; }
 .intro-ink { position: fixed; inset: 0; z-index: 99; width: 100%; height: 100%; }
+
+@media (max-width: 980px) {
+  .club-in { grid-template-columns: minmax(0, 1fr); }
+  .join-club { grid-column: 1; grid-row: auto; width: 100%; max-width: 560px; }
+}
 
 /* motion */
 @media (prefers-reduced-motion: no-preference) {
@@ -334,12 +345,9 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   .hill .film { aspect-ratio: 5 / 4; }
   .hill div:last-child { gap: 10px; padding: 18px var(--g) 24px; }
   .hill .h { font-size: 19vw; }
-  .club-perks { grid-template-columns: 1fr; }
-  .club-perks li { padding: 14px 0 18px; }
-  .tiers, .join-fields { grid-template-columns: 1fr; }
-  .tiers { grid-auto-rows: 1fr; }
-  .tiers::before { width: 100%; height: calc(50% - 7px); }
-  .tiers:has([value="once"]:checked)::before { transform: translateY(calc(100% + 14px)); }
+  .club .big { --fit: calc((100vw - 2 * var(--g)) / 3.62); }
+  .club-perks li { grid-template-columns: 1fr; padding: 14px 0 16px; }
+  .price b { font-size: 84px; }
   .front .film { height: 112vw; }
   .top h1 { font-size: var(--tp, 30vw); }
   .film .h { font-size: 25vw; }
