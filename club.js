@@ -19,7 +19,34 @@ if (form) {
       await fetch(FORM, { method: "POST", mode: "no-cors", body: new URLSearchParams({ "entry.677166305": name, "entry.978666676": email, "entry.1392230411": "Club 1848 interest: " + TIER[tier] }) });
       const done = document.querySelector(".club-done");
       done.querySelector("span").textContent = name.split(/\s+/)[0];
-      form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+      form.classList.add("sent"); form.querySelectorAll("input").forEach((i) => { i.disabled = true; }); done.hidden = false; done.focus({ preventScroll: true });
     } catch { btn.disabled = false; msg.textContent = "That didn't go through. Try again."; }
   });
+}
+
+// ---------- motion ----------
+const club = document.querySelector(".club"), card = document.querySelector(".card-club");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (card) {
+  const arrow = card.querySelector(".card-arrow");
+  arrow.innerHTML = "<i>\u2192</i><i>\u2192</i>";
+  card.addEventListener("click", (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault(); history.replaceState(null, "", "#club1848");
+    club.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  });
+}
+if (club && !still) {
+  // the year: each digit rolls up through the ones before it and the last digit lands last
+  const year = club.querySelector(".up .m:last-child > span");
+  year.replaceChildren(..."1848".split("").map((d, i) => {
+    const el = document.createElement("span"), n = 3 + i * 2;
+    el.className = "reel"; el.style.setProperty("--n", n); el.style.setProperty("--t", 1.1 + i * 0.18 + "s"); el.textContent = d;
+    for (let k = 1; k <= n; k++) { const b = document.createElement("b"); b.textContent = (+d - k + 20) % 10; b.style.setProperty("--k", k); el.append(b); }
+    return el;
+  }));
+  const perks = club.querySelector(".club-perks");
+  [...perks.children].forEach((li, i) => li.style.setProperty("--d", i * 70 + "ms"));
+  club.classList.add("live");
+  new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { perks.classList.add("in"); o.disconnect(); } }, { rootMargin: "0px 0px -12% 0px" }).observe(perks);
 }
