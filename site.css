@@ -44,16 +44,17 @@ button, input, textarea { font: inherit; color: inherit; }
 }
 
 /* the front page: the name as large as the column allows, a rule, a line, and the film beside it */
-.front { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: calc(100svh - var(--bar)); min-height: 480px; max-height: 64vw; }
+.front { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); height: calc(100svh - var(--bar)); min-height: 480px; max-height: 54vw; }
 .name { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; padding: clamp(24px, 3vw, 48px) var(--g); }
 /* arizona state is set to exactly the width of FIJI under it */
-.name { --n: min(calc((50vw - 2 * var(--g)) / .925), calc((min(100svh - var(--bar), 64vw) - 170px) / .78)); }
+.name { --n: min(calc((50vw - 2 * var(--g)) / .925), calc((min(100svh - var(--bar), 54vw) - 170px) / .78)); }
 .name .state { font: 800 calc(var(--n) * .2093)/.6 var(--head); color: var(--maroon); text-transform: uppercase; white-space: nowrap; padding-top: .06em; margin-bottom: calc(var(--n) * -.021); overflow: clip; }
 .state span { display: block; }
 .name h1 { font: 800 var(--n)/.7 var(--head); letter-spacing: -.005em; color: var(--purple); display: flex; margin-left: -.035em; padding-top: .012em; overflow: clip; }
 .name .line { display: flex; justify-content: space-between; align-items: end; gap: 20px; padding-top: 16px; border-top: 2px solid var(--ink); }
 .name p { font: 800 clamp(36px, 3.9vw, 72px)/.92 var(--head); letter-spacing: -.005em; white-space: nowrap; }
-.name small { font: 500 15px/1.4 var(--ui); text-align: right; }
+.name small { font: 500 15px/1.4 var(--ui); text-align: right; white-space: nowrap; }
+@media (max-width: 1150px) { .name small { display: none; } }
 /* every other page opens with its name */
 .top { padding: clamp(20px, 2.4vw, 40px) var(--g) clamp(18px, 2vw, 32px); background: var(--purple); color: #fff; }
 .top h1 { font: 800 min(var(--t, 24vw), 400px)/.8 var(--head); letter-spacing: -.012em; margin-left: -.03em; padding: .04em 0 .12em; overflow: clip; }
@@ -322,7 +323,7 @@ a.card[aria-expanded="true"] .card-arrow { transform: rotate(90deg); }
   .links a:not(.join) { padding: 14px 0 12px; border-bottom: 1px solid var(--line); font: 800 56px/.9 var(--head); }
   .links a:not(.join)::after { display: none; }
   .links a[aria-current] { color: var(--purple); }
-  .front { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .front { grid-template: none / minmax(0, 1fr); min-height: 0; }
   .name { gap: 18px; padding: 22px var(--g) 18px; }
   .name h1 { font-size: calc((100vw - 2 * var(--g)) / .94); }
   .front { height: auto; max-height: none; }
