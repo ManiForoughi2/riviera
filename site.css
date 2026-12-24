@@ -114,8 +114,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .legacy > div:last-child { align-self: end; padding: clamp(20px, 2.4vw, 40px) var(--g) clamp(20px, 2.4vw, 40px) clamp(20px, 3vw, 48px); }
 /* cropped from the bottom: the top of these frames is a sign with the letters, which stay off the site */
 .legacy .film { aspect-ratio: 13 / 8; }
-.legacy .film, .film.old { --pos: 50% 100% !important; }
-.legacy .film img, .legacy .film video, .old img, .old video { transform-origin: 50% 100%; }
+.legacy .film, .film.old { --pos: 50% 12% !important; }
+.legacy .film img, .legacy .film video, .old img, .old video { transform-origin: 50% 40%; }
 .legacy .h { font-size: clamp(64px, 11vw, 190px); }
 .legacy .lead { margin-top: 18px; }
 .band { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(20px, 4vw, 72px); padding: clamp(40px, 5vw, 84px) var(--g); background: var(--purple); color: #fff; }
